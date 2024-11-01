@@ -18,7 +18,7 @@ import (
 // swagger:model CreateTestbankAccountRequest
 type CreateTestbankAccountRequest struct {
 
-	// The BIC code of the bank for the account. Always formatted as 11 characters, if your BIC is only 8 chars, add "XXX" as the last 3 characters.
+	// BIC of the Bank & Branch of the account
 	Bic string `json:"bic,omitempty"`
 
 	// booked balance

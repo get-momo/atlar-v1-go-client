@@ -42,6 +42,9 @@ type Account struct {
 	// Example: EUR
 	Currency string `json:"currency,omitempty"`
 
+	// ID of the associated entity, e.g. the company that owns the account.
+	EntityID string `json:"entityId,omitempty"`
+
 	// external metadata
 	ExternalMetadata ExternalMetadata `json:"externalMetadata,omitempty"`
 

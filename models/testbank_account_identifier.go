@@ -17,6 +17,12 @@ import (
 // swagger:model testbank.AccountIdentifier
 type TestbankAccountIdentifier struct {
 
+	// holder name
+	HolderName string `json:"holderName,omitempty"`
+
+	// market
+	Market string `json:"market,omitempty"`
+
 	// number
 	Number string `json:"number,omitempty"`
 

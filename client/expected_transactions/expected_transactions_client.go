@@ -42,6 +42,8 @@ type ClientService interface {
 
 	PostV1betaExpectedTransactionsIDReconcile(params *PostV1betaExpectedTransactionsIDReconcileParams, opts ...ClientOption) (*PostV1betaExpectedTransactionsIDReconcileOK, error)
 
+	PostV1betaExpectedTransactionsIDUnarchive(params *PostV1betaExpectedTransactionsIDUnarchiveParams, opts ...ClientOption) (*PostV1betaExpectedTransactionsIDUnarchiveOK, error)
+
 	PostV1betaExpectedTransactionsIDUnreconcile(params *PostV1betaExpectedTransactionsIDUnreconcileParams, opts ...ClientOption) (*PostV1betaExpectedTransactionsIDUnreconcileOK, error)
 
 	SetTransport(transport runtime.ClientTransport)
@@ -132,7 +134,7 @@ func (a *Client) GetV1ExpectedTransactionsID(params *GetV1ExpectedTransactionsID
 /*
 GetV1ExpectedTransactionsIDEvents queries expected transaction events
 
-Returns a list of Expected Transaction events. For further details on Pagination, see the section above.
+Returns a list of Expected Transaction events. For further details on Pagination, see the section above. Required scopes: `expected_transactions:read`, `expected_transaction_event:read`.
 */
 func (a *Client) GetV1ExpectedTransactionsIDEvents(params *GetV1ExpectedTransactionsIDEventsParams, opts ...ClientOption) (*GetV1ExpectedTransactionsIDEventsOK, error) {
 	// TODO: Validate the params before sending
@@ -286,6 +288,46 @@ func (a *Client) PostV1betaExpectedTransactionsIDReconcile(params *PostV1betaExp
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for PostV1betaExpectedTransactionsIDReconcile: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+PostV1betaExpectedTransactionsIDUnarchive unarchives expected transaction
+
+Unarchive Expected Transaction. Required scopes: `expected_transactions:update` and `expected_transactions:read`.
+*/
+func (a *Client) PostV1betaExpectedTransactionsIDUnarchive(params *PostV1betaExpectedTransactionsIDUnarchiveParams, opts ...ClientOption) (*PostV1betaExpectedTransactionsIDUnarchiveOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewPostV1betaExpectedTransactionsIDUnarchiveParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "PostV1betaExpectedTransactionsIDUnarchive",
+		Method:             "POST",
+		PathPattern:        "/v1beta/expected-transactions/{id}:unarchive",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &PostV1betaExpectedTransactionsIDUnarchiveReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*PostV1betaExpectedTransactionsIDUnarchiveOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for PostV1betaExpectedTransactionsIDUnarchive: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

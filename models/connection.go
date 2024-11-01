@@ -21,6 +21,9 @@ type Connection struct {
 	// affiliation
 	Affiliation *SlimAffiliation `json:"affiliation,omitempty"`
 
+	// alias
+	Alias string `json:"alias,omitempty"`
+
 	// bank
 	Bank *BankSlim `json:"bank,omitempty"`
 
@@ -33,8 +36,14 @@ type Connection struct {
 	// id
 	ID string `json:"id,omitempty"`
 
+	// inactive
+	Inactive bool `json:"inactive,omitempty"`
+
 	// organization Id
 	OrganizationID string `json:"organizationId,omitempty"`
+
+	// state
+	State string `json:"state,omitempty"`
 
 	// updated
 	Updated string `json:"updated,omitempty"`

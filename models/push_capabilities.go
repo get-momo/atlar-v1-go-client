@@ -49,7 +49,7 @@ var pushCapabilitiesTransferSchemesItemsEnum []interface{}
 
 func init() {
 	var res []string
-	if err := json.Unmarshal([]byte(`["SCT","SCT_INST","GB_CT_BACS","GB_CT_FPS","SE_A2A","SE_GIRO","DK_A2A","DK_CT_SAMEDAY","DK_CT_INST","CH_CT","CROSS_BORDER"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["SCT","SCT_INST","GB_CT_BACS","GB_CT_CHAPS","GB_CT_FPS","SE_A2A","SE_GIRO","DK_A2A","DK_CT_SAMEDAY","DK_CT_INST","DK_CT_FIK71","DK_CT_FIK73","DK_CT_FIK75","CH_CT","NO_CT","US_CT_ACH","US_CT_WIRE","AU_CT","AU_CT_BPAY","SG_CT","BG_CT","MX_CT","KR_CT","TH_CT","CROSS_BORDER"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {

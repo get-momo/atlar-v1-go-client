@@ -33,8 +33,20 @@ type Membership struct {
 	// organization name
 	OrganizationName string `json:"organizationName,omitempty"`
 
+	// programmatic access secret generation possible
+	ProgrammaticAccessSecretGenerationPossible bool `json:"programmaticAccessSecretGenerationPossible,omitempty"`
+
+	// require mfa
+	RequireMfa bool `json:"requireMfa,omitempty"`
+
+	// require sso
+	RequireSso bool `json:"requireSso,omitempty"`
+
 	// role Id
 	RoleID string `json:"roleId,omitempty"`
+
+	// role owner
+	RoleOwner bool `json:"roleOwner,omitempty"`
 
 	// role type
 	// Example: REGULAR_ROLE
@@ -46,6 +58,9 @@ type Membership struct {
 
 	// user
 	User *UserSlim `json:"user,omitempty"`
+
+	// web authn credentials
+	WebAuthnCredentials bool `json:"webAuthnCredentials,omitempty"`
 }
 
 // Validate validates this membership

@@ -45,6 +45,9 @@ type Transaction struct {
 	// Description field should only be used for purposes of displaying a meaningful description to humans.
 	Description string `json:"description,omitempty"`
 
+	// external metadata
+	ExternalMetadata ExternalMetadata `json:"externalMetadata,omitempty"`
+
 	// id
 	// Example: e37235aa-adab-11ec-8029-96ac651c9332
 	ID string `json:"id,omitempty"`
@@ -88,6 +91,10 @@ func (m *Transaction) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateCounterpartyDetails(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateExternalMetadata(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -200,6 +207,25 @@ func (m *Transaction) validateCounterpartyDetails(formats strfmt.Registry) error
 	return nil
 }
 
+func (m *Transaction) validateExternalMetadata(formats strfmt.Registry) error {
+	if swag.IsZero(m.ExternalMetadata) { // not required
+		return nil
+	}
+
+	if m.ExternalMetadata != nil {
+		if err := m.ExternalMetadata.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("externalMetadata")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("externalMetadata")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *Transaction) validateReconciliation(formats strfmt.Registry) error {
 	if swag.IsZero(m.Reconciliation) { // not required
 		return nil
@@ -259,6 +285,10 @@ func (m *Transaction) ContextValidate(ctx context.Context, formats strfmt.Regist
 	}
 
 	if err := m.contextValidateCounterpartyDetails(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateExternalMetadata(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -376,6 +406,24 @@ func (m *Transaction) contextValidateCounterpartyDetails(ctx context.Context, fo
 			}
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (m *Transaction) contextValidateExternalMetadata(ctx context.Context, formats strfmt.Registry) error {
+
+	if swag.IsZero(m.ExternalMetadata) { // not required
+		return nil
+	}
+
+	if err := m.ExternalMetadata.ContextValidate(ctx, formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("externalMetadata")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("externalMetadata")
+		}
+		return err
 	}
 
 	return nil

@@ -56,10 +56,10 @@ type CreatePaymentRequest struct {
 	// external metadata
 	ExternalMetadata ExternalMetadata `json:"externalMetadata,omitempty"`
 
-	// The payment scheme that is desired. Choose among SCT (SEPA Credit Transfer), SCT_INST (SEPA Instant Credit Transfer), GB_CT_BACS (UK account-to-account BACS), GB_CT_FPS (UK account-to-account Faster Payments), SE_A2A (Swedish account-to-account), SE_GIRO (Swedish Bank/Plus-giro), DK_A2A (Danish account-to-account), DK_CT_SAMEDAY (Danish same-day credit transfer), DK_CT_INST (Danish instant credit transfer), NO_CT (Norwegian credit transfer), CROSS_BORDER (swift).
+	// The payment scheme that is desired. Choose among SCT (SEPA Credit Transfer), SCT_INST (SEPA Instant Credit Transfer), GB_CT_BACS (UK account-to-account BACS), GB_CT_CHAPS (UK account-to-account CHAPS), GB_CT_FPS (UK account-to-account Faster Payments), SE_A2A (Swedish account-to-account), SE_GIRO (Swedish Bank/Plus-giro), DK_A2A (Danish account-to-account), DK_CT_SAMEDAY (Danish same-day credit transfer), DK_CT_INST (Danish instant credit transfer), DK_CT_FIK71 (Danish FIK71 credit transfer), DK_CT_FIK73 (Danish FIK73 credit transfer), DK_CT_FIK75 (Danish FIK75 credit transfer), NO_CT (Norwegian credit transfer), US_CT_ACH (US ACH credit transfer), US_CT_Wire (US Wire credit transfer), AU_CT (Australian credit transfer), AU_CT_BPAY (Australian BPAY credit transfer), IL_CT (Israel credit transfer), SG_CT (Singapore credit transfer), BG_CT (Bulgarian credit transfer), MX_CT (Mexican credit transfer), KR_CT (South Korean credit transfer), TH_CT (Thai credit transfer), CROSS_BORDER (swift).
 	// Example: SCT
 	// Required: true
-	// Enum: [SCT SCT_INST GB_CT_BACS GB_CT_FPS SE_A2A SE_GIRO DK_A2A DK_CT_SAMEDAY DK_CT_INST CH_CT CROSS_BORDER]
+	// Enum: [SCT SCT_INST GB_CT_BACS GB_CT_CHAPS GB_CT_FPS SE_A2A SE_GIRO DK_A2A DK_CT_SAMEDAY DK_CT_INST DK_CT_FIK71 DK_CT_FIK73 DK_CT_FIK75 CH_CT NO_CT US_CT_ACH US_CT_WIRE AU_CT AU_CT_BPAY SG_CT BG_CT MX_CT KR_CT TH_CT CROSS_BORDER]
 	PaymentSchemeType *string `json:"paymentSchemeType"`
 
 	// RegulatoryReporting is an optional field that can be set when additional
@@ -228,7 +228,7 @@ var createPaymentRequestTypePaymentSchemeTypePropEnum []interface{}
 
 func init() {
 	var res []string
-	if err := json.Unmarshal([]byte(`["SCT","SCT_INST","GB_CT_BACS","GB_CT_FPS","SE_A2A","SE_GIRO","DK_A2A","DK_CT_SAMEDAY","DK_CT_INST","CH_CT","CROSS_BORDER"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["SCT","SCT_INST","GB_CT_BACS","GB_CT_CHAPS","GB_CT_FPS","SE_A2A","SE_GIRO","DK_A2A","DK_CT_SAMEDAY","DK_CT_INST","DK_CT_FIK71","DK_CT_FIK73","DK_CT_FIK75","CH_CT","NO_CT","US_CT_ACH","US_CT_WIRE","AU_CT","AU_CT_BPAY","SG_CT","BG_CT","MX_CT","KR_CT","TH_CT","CROSS_BORDER"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {
@@ -246,6 +246,9 @@ const (
 
 	// CreatePaymentRequestPaymentSchemeTypeGBCTBACS captures enum value "GB_CT_BACS"
 	CreatePaymentRequestPaymentSchemeTypeGBCTBACS string = "GB_CT_BACS"
+
+	// CreatePaymentRequestPaymentSchemeTypeGBCTCHAPS captures enum value "GB_CT_CHAPS"
+	CreatePaymentRequestPaymentSchemeTypeGBCTCHAPS string = "GB_CT_CHAPS"
 
 	// CreatePaymentRequestPaymentSchemeTypeGBCTFPS captures enum value "GB_CT_FPS"
 	CreatePaymentRequestPaymentSchemeTypeGBCTFPS string = "GB_CT_FPS"
@@ -265,8 +268,47 @@ const (
 	// CreatePaymentRequestPaymentSchemeTypeDKCTINST captures enum value "DK_CT_INST"
 	CreatePaymentRequestPaymentSchemeTypeDKCTINST string = "DK_CT_INST"
 
+	// CreatePaymentRequestPaymentSchemeTypeDKCTFIK71 captures enum value "DK_CT_FIK71"
+	CreatePaymentRequestPaymentSchemeTypeDKCTFIK71 string = "DK_CT_FIK71"
+
+	// CreatePaymentRequestPaymentSchemeTypeDKCTFIK73 captures enum value "DK_CT_FIK73"
+	CreatePaymentRequestPaymentSchemeTypeDKCTFIK73 string = "DK_CT_FIK73"
+
+	// CreatePaymentRequestPaymentSchemeTypeDKCTFIK75 captures enum value "DK_CT_FIK75"
+	CreatePaymentRequestPaymentSchemeTypeDKCTFIK75 string = "DK_CT_FIK75"
+
 	// CreatePaymentRequestPaymentSchemeTypeCHCT captures enum value "CH_CT"
 	CreatePaymentRequestPaymentSchemeTypeCHCT string = "CH_CT"
+
+	// CreatePaymentRequestPaymentSchemeTypeNOCT captures enum value "NO_CT"
+	CreatePaymentRequestPaymentSchemeTypeNOCT string = "NO_CT"
+
+	// CreatePaymentRequestPaymentSchemeTypeUSCTACH captures enum value "US_CT_ACH"
+	CreatePaymentRequestPaymentSchemeTypeUSCTACH string = "US_CT_ACH"
+
+	// CreatePaymentRequestPaymentSchemeTypeUSCTWIRE captures enum value "US_CT_WIRE"
+	CreatePaymentRequestPaymentSchemeTypeUSCTWIRE string = "US_CT_WIRE"
+
+	// CreatePaymentRequestPaymentSchemeTypeAUCT captures enum value "AU_CT"
+	CreatePaymentRequestPaymentSchemeTypeAUCT string = "AU_CT"
+
+	// CreatePaymentRequestPaymentSchemeTypeAUCTBPAY captures enum value "AU_CT_BPAY"
+	CreatePaymentRequestPaymentSchemeTypeAUCTBPAY string = "AU_CT_BPAY"
+
+	// CreatePaymentRequestPaymentSchemeTypeSGCT captures enum value "SG_CT"
+	CreatePaymentRequestPaymentSchemeTypeSGCT string = "SG_CT"
+
+	// CreatePaymentRequestPaymentSchemeTypeBGCT captures enum value "BG_CT"
+	CreatePaymentRequestPaymentSchemeTypeBGCT string = "BG_CT"
+
+	// CreatePaymentRequestPaymentSchemeTypeMXCT captures enum value "MX_CT"
+	CreatePaymentRequestPaymentSchemeTypeMXCT string = "MX_CT"
+
+	// CreatePaymentRequestPaymentSchemeTypeKRCT captures enum value "KR_CT"
+	CreatePaymentRequestPaymentSchemeTypeKRCT string = "KR_CT"
+
+	// CreatePaymentRequestPaymentSchemeTypeTHCT captures enum value "TH_CT"
+	CreatePaymentRequestPaymentSchemeTypeTHCT string = "TH_CT"
 
 	// CreatePaymentRequestPaymentSchemeTypeCROSSBORDER captures enum value "CROSS_BORDER"
 	CreatePaymentRequestPaymentSchemeTypeCROSSBORDER string = "CROSS_BORDER"
